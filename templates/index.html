@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reconocimiento Facial</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Reconocimiento Facial</h1>
+            <p class="subtitle">MVP - Gestión y reconocimiento de rostros</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sección de Reconocimiento -->
+            <section class="section recognition-section">
+                <h2>Reconocimiento Facial</h2>
+
+                <!-- Opción 1: Reconocimiento desde cámara en vivo -->
+                <div class="card">
+                    <h3>Reconocimiento en Tiempo Real</h3>
+                    <div class="camera-controls">
+                        <button onclick="startCamera()" class="btn btn-primary">Iniciar Cámara</button>
+                        <button onclick="stopCamera()" class="btn btn-secondary">Detener Cámara</button>
+                        <button onclick="captureAndRecognize()" class="btn btn-success">Capturar y Reconocer</button>
+                    </div>
+
+                    <div class="camera-container">
+                        <img id="cameraFeed" class="camera-feed" style="display: none;" alt="Vista de cámara">
+                        <canvas id="captureCanvas" style="display: none;"></canvas>
+                    </div>
+
+                    <div id="liveRecognitionResult" class="result-box" style="display: none;"></div>
+                </div>
+
+                <!-- Opción 2: Reconocimiento desde archivo -->
+                <div class="card">
+                    <h3>Reconocimiento desde Archivo</h3>
+                    <form id="recognitionForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="recognizeImage">Seleccionar imagen:</label>
+                            <input type="file" id="recognizeImage" name="image" accept="image/*" required>
+                        </div>
+
+                        <div class="preview" id="recognizePreview"></div>
+
+                        <button type="submit" class="btn btn-primary">Reconocer Rostro</button>
+                    </form>
+
+                    <div id="recognitionResult" class="result-box" style="display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Sección de Gestión -->
+            <section class="section management-section">
+                <h2>Gestión de Personas</h2>
+
+                <!-- Agregar persona con múltiples imágenes -->
+                <div class="card">
+                    <h3>Registrar Nueva Persona</h3>
+                    <p class="info-text">Captura 5 o más imágenes para mayor precisión en el reconocimiento</p>
+
+                    <form id="addPersonForm">
+                        <div class="form-group">
+                            <label for="multiPersonName">Nombre de la persona:</label>
+                            <input type="text" id="multiPersonName" name="name" required>
+                        </div>
+
+                        <div class="multi-capture-controls">
+                            <button type="button" onclick="startMultiCapture()" class="btn btn-primary">
+                                Iniciar Captura Múltiple (5+ fotos)
+                            </button>
+                            <button type="button" onclick="cancelMultiCapture()" class="btn btn-secondary" style="display: none;" id="cancelMultiBtn">
+                                Cancelar
+                            </button>
+                        </div>
+
+                        <div id="multiCaptureProgress" class="capture-progress" style="display: none;">
+                            <div class="progress-info">
+                                <span id="captureCount">0</span> / <span id="captureTarget">5</span> imágenes capturadas
+                            </div>
+                            <div class="progress-bar">
+                                <div id="progressFill" class="progress-fill"></div>
+                            </div>
+                            <div id="countdownTimer" class="countdown-timer"></div>
+                        </div>
+
+                        <div id="multiCapturePreview" class="multi-preview-grid"></div>
+
+                        <button type="submit" class="btn btn-success" id="submitMultiBtn" style="display: none;">
+                            Registrar Persona
+                        </button>
+                    </form>
+
+                    <div id="addPersonResult" class="result-box" style="display: none;"></div>
+                </div>
+
+                <!-- Lista de personas registradas -->
+                <div class="card">
+                    <h3>Personas Registradas <span id="facesCount" class="badge">0</span></h3>
+                    <button onclick="loadPersons()" class="btn btn-secondary">Actualizar Lista</button>
+
+                    <div id="facesList" class="faces-grid"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal de detalles de persona -->
+    <div id="personModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalPersonName">Detalles de Persona</h2>
+                <span class="modal-close" onclick="closePersonModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info">
+                    <p><strong>ID:</strong> <span id="modalPersonId"></span></p>
+                    <p><strong>Total de imágenes:</strong> <span id="modalImageCount"></span></p>
+                    <p><strong>Registrado:</strong> <span id="modalCreatedAt"></span></p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Imágenes Registradas</h3>
+                    <div id="modalImagesGrid" class="modal-images-grid">
+                        <p class="loading">Cargando imágenes...</p>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Agregar Nuevas Imágenes</h3>
+                    <div class="add-images-controls">
+                        <button type="button" onclick="startModalMultiCapture()" class="btn btn-primary">
+                            Capturar Imágenes desde Cámara
+                        </button>
+                        <button type="button" onclick="cancelModalCapture()" class="btn btn-secondary" style="display: none;" id="modalCancelBtn">
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <div id="modalCaptureProgress" class="capture-progress" style="display: none;">
+                        <div class="progress-info">
+                            <span id="modalCaptureCount">0</span> imágenes capturadas
+                        </div>
+                        <div id="modalCountdownTimer" class="countdown-timer"></div>
+                    </div>
+
+                    <div id="modalCapturePreview" class="modal-preview-grid"></div>
+
+                    <button type="button" onclick="submitModalImages()" class="btn btn-success" id="modalSubmitBtn" style="display: none;">
+                        Guardar Nuevas Imágenes
+                    </button>
+
+                    <div id="modalAddResult" class="result-box" style="display: none; margin-top: 15px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
