@@ -11,6 +11,10 @@
         <header>
             <h1>Sistema de Reconocimiento Facial</h1>
             <p class="subtitle">MVP - Gestión y reconocimiento de rostros</p>
+            <div style="margin-top: 15px;">
+                <a href="/" style="color: white; text-decoration: none; padding: 8px 20px; background: rgba(255,255,255,0.2); border-radius: 5px; font-size: 14px; display: inline-block;">← Volver al Inicio</a>
+                <a href="/monolith" style="color: white; text-decoration: none; padding: 8px 20px; background: rgba(255,255,255,0.2); border-radius: 5px; font-size: 14px; display: inline-block; margin-left: 10px;">🔮 Interfaz Monolith</a>
+            </div>
         </header>
 
         <div class="main-content">
@@ -33,6 +37,31 @@
                     </div>
 
                     <div id="liveRecognitionResult" class="result-box" style="display: none;"></div>
+                    
+                    <!-- Panel de Llamada ElevenLabs -->
+                    <div class="card elevenlabs-panel">
+                        <h3>Estado de Llamada de Voz</h3>
+                        <div id="callStatus" class="call-status listo">
+                            <span id="callStatusText">Inicializando...</span>
+                        </div>
+                        
+                        <div class="call-controls">
+                            <button id="startCallBtn" onclick="startElevenLabsCall()" class="btn btn-success" style="display: none;">
+                                Iniciar Llamada Manual
+                            </button>
+                            <button id="endCallBtn" onclick="endElevenLabsCall()" class="btn btn-danger" style="display: none;">
+                                Finalizar Llamada
+                            </button>
+                            <button onclick="resetDetectionState()" class="btn btn-secondary">
+                                Resetear Detección
+                            </button>
+                        </div>
+                        
+                        <div class="call-transcript-container">
+                            <h4>Transcripción de Llamada</h4>
+                            <div id="callTranscript" class="call-transcript"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Opción 2: Reconocimiento desde archivo -->
@@ -159,6 +188,7 @@
         </div>
     </div>
 
+    <script src="{{ url_for('static', filename='js/elevenlabs.js') }}"></script>
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

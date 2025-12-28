@@ -286,6 +286,11 @@ async function captureAndRecognize() {
             const result = data.result;
 
             if (result.recognized) {
+                // Iniciar llamada automática con ElevenLabs
+                if (typeof onFaceDetected === 'function') {
+                    onFaceDetected(result.person.name);
+                }
+
                 const workInfo = result.work_info || {};
                 const schedule = workInfo.work_schedule || {};
                 const todayTasks = workInfo.today_tasks || [];

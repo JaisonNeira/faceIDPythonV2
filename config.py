@@ -24,6 +24,16 @@ class Config:
     # Extensiones de imagen permitidas
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
 
+    # ============================================
+    # CONFIGURACIÓN DE ELEVENLABS
+    # ============================================
+    # COLOCA TUS CREDENCIALES AQUÍ:
+    ELEVENLABS_API_KEY = os.environ.get('ELEVENLABS_API_KEY') or 'sk_334f4c02929bbcabac2f4a89453eeb30a8a87255a92a8f9a'
+    ELEVENLABS_AGENT_ID = os.environ.get('ELEVENLABS_AGENT_ID') or 'agent_6301kdc92f8hfsx87qcgm6pv7cbc'
+    
+    # Configuración de llamada automática
+    AUTO_CALL_ON_DETECTION = True  # Cambiar a False para desactivar llamadas automáticas
+
     @staticmethod
     def init_app():
         """Inicializar directorios necesarios"""

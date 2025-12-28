@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reconocimiento Facial - Inicio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .interfaces-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .interface-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .interface-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+
+        .interface-card .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 40px;
+        }
+
+        .interface-card.classic .icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .interface-card.monolith .icon {
+            background: linear-gradient(135deg, #00f2ff 0%, #d4af37 100%);
+        }
+
+        .interface-card h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .interface-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .interface-card .features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .interface-card .features li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .interface-card .features li::before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .interface-card.monolith .features li::before {
+            color: #00f2ff;
+        }
+
+        .interface-card .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 2px solid;
+        }
+
+        .interface-card.classic .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .interface-card.classic .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .interface-card.monolith .btn {
+            background: linear-gradient(135deg, #00f2ff 0%, #d4af37 100%);
+            color: #000;
+            border-color: #00f2ff;
+        }
+
+        .interface-card.monolith .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 242, 255, 0.4);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .badge.new {
+            background: #00f2ff;
+            color: #000;
+        }
+
+        .badge.classic {
+            background: #667eea;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .interfaces-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 Sistema de Reconocimiento Facial</h1>
+            <p>Elige la interfaz que prefieras</p>
+        </div>
+
+        <div class="interfaces-grid">
+            <!-- Interfaz Clásica -->
+            <a href="/classic" class="interface-card classic">
+                <span class="badge classic">Original</span>
+                <div class="icon">📊</div>
+                <h2>Interfaz Clásica</h2>
+                <p>Interfaz completa con todas las funcionalidades de gestión y reconocimiento facial.</p>
+                <ul class="features">
+                    <li>Gestión completa de personas</li>
+                    <li>Registro con múltiples imágenes</li>
+                    <li>Dashboard de tareas y horarios</li>
+                    <li>Reconocimiento desde archivo</li>
+                    <li>Panel de control detallado</li>
+                </ul>
+                <div class="btn">Abrir Interfaz Clásica</div>
+            </a>
+
+            <!-- Interfaz Monolith -->
+            <a href="/monolith" class="interface-card monolith">
+                <span class="badge new">Nuevo</span>
+                <div class="icon">🔮</div>
+                <h2>Interfaz Monolith</h2>
+                <p>Experiencia futurista con diseño minimalista enfocado en reconocimiento en tiempo real.</p>
+                <ul class="features">
+                    <li>Diseño futurista y minimalista</li>
+                    <li>Reconocimiento en tiempo real</li>
+                    <li>Integración con ElevenLabs</li>
+                    <li>Llamadas de voz automáticas</li>
+                    <li>Efectos visuales avanzados</li>
+                </ul>
+                <div class="btn">Abrir Interfaz Monolith</div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>Sistema de Reconocimiento Facial v2.0 | Powered by OpenCV & ElevenLabs</p>
+        </div>
+    </div>
+</body>
+</html>

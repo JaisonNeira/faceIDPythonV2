@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milled Monolith Resonator - Face AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/monolith.css') }}">
+</head>
+<body>
+    <!-- Botón de navegación flotante -->
+    <div style="position: fixed; top: 20px; left: 20px; z-index: 1000; display: flex; gap: 10px;">
+        <a href="/" style="padding: 10px 20px; background: rgba(0, 242, 255, 0.1); border: 1px solid #00f2ff; color: #00f2ff; text-decoration: none; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s;">← Inicio</a>
+        <a href="/classic" style="padding: 10px 20px; background: rgba(0, 242, 255, 0.1); border: 1px solid #00f2ff; color: #00f2ff; text-decoration: none; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s;">📊 Clásica</a>
+    </div>
+
+    <div class="monolith">
+        <div class="milled-channel" style="top: 15%"></div>
+        <div class="milled-channel" style="bottom: 15%"></div>
+
+        <!-- Left Side: Detection Area con Cámara Real -->
+        <div class="viewport-container">
+            <div class="viewport-overlay"></div>
+            
+            <!-- Feed de cámara real -->
+            <img id="cameraFeed" class="camera-feed-live" style="display: none;" alt="Vista de cámara">
+            
+            <!-- Overlay de detección -->
+            <div class="detection-overlay">
+                <div class="face-bracket" id="faceTracker"></div>
+                
+                <!-- SVG HUD Elements -->
+                <svg width="100%" height="100%" style="position: absolute; opacity: 0.2;">
+                    <circle cx="50%" cy="50%" r="45%" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="10 20"/>
+                    <line x1="0" y1="50%" x2="100%" y2="50%" stroke="white" stroke-width="0.5" />
+                    <line x1="50%" y1="0" x2="50%" y2="100%" stroke="white" stroke-width="0.5" />
+                </svg>
+            </div>
+
+            <div class="status-panel">
+                <div class="status-active" id="systemStatus">System Initializing</div>
+                <div id="detectionInfo">Esperando inicialización...</div>
+                <div id="neuralMesh">Neural Mesh: Standby</div>
+            </div>
+        </div>
+
+        <!-- Right Side: AI Resonator -->
+        <div class="resonator-sidebar">
+            <div>
+                <span class="label-monolith">RESONATOR SERIES V.04</span>
+                <h1>BIO-IDENT AGENT</h1>
+                <div class="data-panel" style="margin-top: 10px;">Protocol: Vocal Induction</div>
+            </div>
+
+            <div class="ai-nexus" id="nexus">
+                <div class="resonator-ring ring-1"></div>
+                <div class="resonator-ring ring-2"></div>
+                <div class="resonator-ring ring-3"></div>
+                <div class="core"></div>
+            </div>
+
+            <div id="voiceUI">
+                <div class="waveform" id="waveform"></div>
+                <p class="agent-text" id="speechText">
+                    Esperando autenticación facial...
+                </p>
+            </div>
+
+            <!-- Controles de llamada -->
+            <div class="call-controls-monolith">
+                <button id="startCameraBtn" class="btn-monolith btn-primary">Iniciar Sistema</button>
+                <button id="endCallBtn" class="btn-monolith btn-danger" style="display: none;">Finalizar Llamada</button>
+            </div>
+
+            <div class="data-panel">
+                <div id="callStatusMonolith">Sistema en espera</div>
+                <div style="margin-top: 10px;">
+                    Milled Architecture &copy; 2024<br>
+                    High-Fidelity Resonant Core
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transcripción flotante (opcional) -->
+    <div id="transcriptPanel" class="transcript-float" style="display: none;">
+        <div class="transcript-header">Transcripción de Llamada</div>
+        <div id="callTranscriptMonolith" class="transcript-content"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/elevenlabs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/monolith.js') }}"></script>
+</body>
+</html>

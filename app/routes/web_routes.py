@@ -9,9 +9,21 @@ bp = Blueprint('web', __name__)
 
 
 @bp.route('/')
-def index():
-    """Página principal de la aplicación"""
+def home():
+    """Página de inicio con selección de interfaz"""
+    return render_template('home.html')
+
+
+@bp.route('/classic')
+def classic():
+    """Interfaz clásica de la aplicación"""
     return render_template('index.html')
+
+
+@bp.route('/monolith')
+def monolith():
+    """Interfaz futurista Monolith para reconocimiento facial"""
+    return render_template('monolith.html')
 
 
 @bp.route('/data/faces/<path:filepath>')
